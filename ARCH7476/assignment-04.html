@@ -63,6 +63,8 @@
     .headcounts thead th { vertical-align: top; }
     .headcounts small { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
     .headcounts .gain { background: var(--wash); color: var(--green); font-weight: 700; }
+    .headcounts tfoot { background: var(--wash); font-weight: 700; }
+    .headcounts tfoot th { text-align: left; }
     .feedback { padding-left: 1.45rem; }
     .feedback h3 { margin-top: .9rem; }
     .feedback p { margin-top: .28rem; }
@@ -86,8 +88,8 @@
       </header>
 
       <figure class="overview">
-        <a href="a4-assets/research-overview.png?v=pilot" aria-label="Open the full-size research overview">
-          <img src="a4-assets/research-overview.png?v=pilot" alt="M0 selects 0/6 and M1 selects 1/5. The two choices tie in 25 held-out scenarios. Pilot 1/5 for one booking cycle, then check operating conditions and actual seat choice." width="2560" height="1632">
+        <a href="a4-assets/research-overview.png?v=comfort" aria-label="Open the full-size research overview">
+          <img src="a4-assets/research-overview.png?v=comfort" alt="M0 selects 0/6 and M1 selects 1/5. The two choices tie in 25 held-out scenarios. Pilot 1/5 for one booking cycle, then check operating conditions and actual seat choice." width="2560" height="1632">
         </a>
         <figcaption>Decision workflow from the shared case to the paired test and future design evidence.</figcaption>
       </figure>
@@ -105,15 +107,15 @@
             <p>KB723 is an open-plan workspace with 32 desks, six of which are currently available to book as hot desks. Each year, the department assigns fixed workstations and designates which desks are available for hot-desk booking.</p>
             <div class="slides">
               <figure>
-                <a href="a4-assets/practice-case-1.png?v=pilot" aria-label="Open Practice Case slide 1 at full size"><img src="a4-assets/practice-case-1.png?v=pilot" alt="Room schematic and the seven possible allocations, labeled with the M0 choice, the M1 choice and the current split." width="1280" height="720" loading="lazy"></a>
+                <a href="a4-assets/practice-case-1.png?v=comfort" aria-label="Open Practice Case slide 1 at full size"><img src="a4-assets/practice-case-1.png?v=comfort" alt="Room schematic and the seven possible allocations, labeled with the M0 choice, the M1 choice and the current split." width="1280" height="720" loading="lazy"></a>
                 <figcaption>Slide 1 · Space, capacity and the two model choices.</figcaption>
               </figure>
               <figure>
-                <a href="a4-assets/practice-case-2.png?v=method" aria-label="Open Practice Case slide 2 at full size"><img src="a4-assets/practice-case-2.png?v=method" alt="PeopleComfort uses assumed temperatures of 22.5 and 23.5 degrees Celsius, 50 percent relative humidity, matching radiant and air temperatures, two activity levels and five air speeds per zone. It uses 25 scenarios to select layouts and 25 to check them. CBE computes PMV by profile and zone, and PeopleComfort matches six users within each layout's desk limits. In three check scenarios, 2/4 and 1/5 each seat one more person within the PMV band than 3/3. In the other 22, all three layouts tie." width="1280" height="720" loading="lazy"></a>
+                <a href="a4-assets/practice-case-2.png?v=comfort" aria-label="Open Practice Case slide 2 at full size"><img src="a4-assets/practice-case-2.png?v=comfort" alt="PeopleComfort uses assumed temperatures of 22.5 and 23.5 degrees Celsius, 50 percent relative humidity, matching radiant and air temperatures, two activity levels and five air speeds per zone. It uses 25 scenarios to select layouts and 25 to check them. CBE computes PMV by profile and zone, and PeopleComfort matches six users within each layout's desk limits. In three check scenarios, 2/4 and 1/5 each seat one more person within the PMV band than 3/3. In the other 22, all three layouts tie." width="1280" height="720" loading="lazy"></a>
                 <figcaption>Slide 2 · Simulation inputs, PMV matching and headcounts for the 25 check scenarios.</figcaption>
               </figure>
             </div>
-            <div class="actions"><a href="a4-assets/practice-case.pptx?v=method" download>Download the two slides (PowerPoint)</a></div>
+            <div class="actions"><a href="a4-assets/practice-case.pptx?v=comfort" download>Download the two slides (PowerPoint)</a></div>
           </div>
         </details>
 
@@ -123,10 +125,11 @@
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
+            <p>KB723 is an open-plan workspace with 32 desks, six of which are currently available to book as hot desks. Each year, the department assigns fixed workstations and designates which desks are available for hot-desk booking.</p>
             <p>This retrospective redesign uses PeopleComfort to compare designs chosen with different levels of occupant information. M0 assumes six people at 0.7 clo. M1 tests two mixtures of 0.5, 0.7 and 0.9 clo, both with the same 0.7 clo mean.</p>
-            <p>Both models use the same 25 selection scenarios. The chosen allocations are then locked and assessed against the current split with a common clothing mix across 25 held-out scenarios. The metric is the number of people who can be matched to a desk within |PMV| ≤ 0.5. The clothing and room conditions are assumed.</p>
+            <p>Both models use the same 25 selection scenarios. The chosen allocations are then locked and assessed against the current split with a common clothing mix across 25 held-out scenarios. The metric is the number of people who can be matched to a desk that meets −0.5 &lt; PMV &lt; +0.5. The clothing and room conditions are assumed.</p>
             <p><strong>Future design evidence.</strong> M2 uses anonymous thermal preferences to inform the capacity of each zone. M3 pairs timed bookings and stays with FCU operating records to test time-based capacity or cooling.</p>
-            <div class="actions"><a href="a4-assets/research-brief.pdf?v=pilot">Read the full brief (PDF)</a><a href="a3-peoplecomfort-research.html">Read the A3 study</a></div>
+            <div class="actions"><a href="a4-assets/research-brief.pdf?v=comfort">Read the full brief (PDF)</a><a href="a3-peoplecomfort-research.html">Read the A3 study</a></div>
           </div>
         </details>
 
@@ -137,8 +140,8 @@
           </summary>
           <div class="module-body">
             <table class="headcounts">
-              <caption>People within the PMV band (out of 6)</caption>
-              <thead><tr><th scope="col">Scenarios</th><th scope="col">3/3 <small>Current</small></th><th scope="col">2/4 <small>Alternative</small></th><th scope="col">1/5 <small>Pilot</small></th></tr></thead>
+              <caption>People meeting the PMV comfort criterion (out of 6) <small>−0.5 &lt; PMV &lt; +0.5</small></caption>
+              <thead><tr><th scope="col">Number of scenarios</th><th scope="col">3/3 <small>Current</small></th><th scope="col">2/4 <small>Alternative</small></th><th scope="col">1/5 <small>Pilot</small></th></tr></thead>
               <tbody>
                 <tr><th scope="row">1</th><td>3</td><td class="gain">4</td><td class="gain">4</td></tr>
                 <tr><th scope="row">2</th><td>5</td><td class="gain">6</td><td class="gain">6</td></tr>
@@ -146,13 +149,14 @@
                 <tr><th scope="row">16</th><td>4</td><td>4</td><td>4</td></tr>
                 <tr><th scope="row">1</th><td>6</td><td>6</td><td>6</td></tr>
               </tbody>
+              <tfoot><tr><th scope="row">Full comfort <small>All 6 people meet the criterion</small></th><td>1 of 25</td><td>3 of 25</td><td>3 of 25</td></tr></tfoot>
             </table>
-            <p class="note">The 25 held-out scenarios are grouped by identical counts under managed seating. The PMV band is −0.5 to +0.5.</p>
+            <p class="note">The first column groups the 25 held-out scenarios by identical headcounts under managed seating. The last row counts the scenarios in which all six people meet the comfort criterion.</p>
             <h3>How does three become four?</h3>
             <p>In the first row (1.1 met and Zone 1/2 air speeds of 0.30/0.15 m/s), four people fit the band only in Zone 2. The 3/3 allocation can offer just three of them a desk there. Both 2/4 and 1/5 have room for all four.</p>
             <h3>Why pilot 1/5?</h3>
             <p>On M1’s selection grid, 1/5 leads 2/4 by 188 to 185 total in-band assignments. It ties 0/6 and requires one fewer redesignation. All three splits tie in the common hold-out. The three gains against 3/3 fall below the original 13-of-25 benchmark for permanent reassignment. Pilot 1/5 for one booking cycle, subject to confirming two desks can change. Measure desk-height temperature and air speed and observe actual seat choice before making it permanent.</p>
-            <div class="actions"><a href="a4-assets/object-card.pdf?v=pilot">Open the Object Card (PDF)</a></div>
+            <div class="actions"><a href="a4-assets/object-card.pdf?v=comfort">Open the Object Card (PDF)</a></div>
           </div>
         </details>
 
@@ -165,12 +169,13 @@
             <p>Run the notebook to regenerate the PMV inputs and scores, the seven-way comparison, the paired hold-out table and the Object Card’s key figure. In the reproducibility copy, select <strong>Runtime → Run all</strong> and check for <code>Reference checks PASS</code>.</p>
             <div class="actions">
               <a class="primary" href="https://colab.research.google.com/drive/1pKEpILCwt3IJi-RQPUOzvYob_VLag1WU?usp=sharing">Open the shared Google Colab</a>
-              <a href="a4-assets/kb723-m0-m1.ipynb?v=pilot" download>Download the reproducibility notebook</a>
-              <a href="a4-assets/reproducibility-capsule.zip?v=pilot" download>Download the full capsule (ZIP)</a>
+              <a href="https://colab.research.google.com/github/Hey-Guobaorou/Hey-Guobaorou.github.io/blob/main/ARCH7476/a4-assets/kb723-m0-m1.ipynb">Run the current GitHub notebook in Colab</a>
+              <a href="a4-assets/kb723-m0-m1.ipynb?v=comfort" download>Download the reproducibility notebook</a>
+              <a href="a4-assets/reproducibility-capsule.zip?v=comfort" download>Download the full capsule (ZIP)</a>
               <a href="a4-assets/held-out-paired.csv" download>Download the paired results (CSV)</a>
               <a href="a4-assets/held-out-all-splits.csv" download>Download all held-out counts by allocation (CSV)</a>
             </div>
-            <p class="note">The reproducibility copy was executed locally. Its CBE implementation and scenario inputs are bundled in the notebook and documented in the capsule.</p>
+            <p class="note">The current GitHub notebook reproduces the strict PMV band and the full-comfort row. This copy was executed locally. Its CBE implementation and scenario inputs are bundled in the notebook and documented in the capsule.</p>
           </div>
         </details>
 
