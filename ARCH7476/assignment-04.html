@@ -57,6 +57,12 @@
     .actions a { font-weight: 650; overflow-wrap: anywhere; }
     .primary { background: var(--green); border-radius: .35rem; color: #fff; padding: .4rem .72rem; }
     .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .headcounts { width: 100%; max-width: 47rem; margin: .6rem 0 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: center; }
+    .headcounts caption { text-align: left; font-weight: 700; padding-bottom: .45rem; }
+    .headcounts th, .headcounts td { padding: .44rem .3rem; border-bottom: 1px solid var(--line); }
+    .headcounts thead th { vertical-align: top; }
+    .headcounts small { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
+    .headcounts .gain { background: var(--wash); color: var(--green); font-weight: 700; }
     .feedback { padding-left: 1.45rem; }
     .feedback h3 { margin-top: .9rem; }
     .feedback p { margin-top: .28rem; }
@@ -130,12 +136,20 @@
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
-            <figure>
-              <img src="a4-assets/paired-evidence.png" alt="Each column is a held-out scenario. Compared with M0, M1 has 25 ties. Compared with the current split, M1 adds one person three times and ties 22 times." width="2120" height="544" loading="lazy">
-              <figcaption>Change in people within the PMV band under managed seating.</figcaption>
-            </figure>
-            <h3>What produces the +1?</h3>
-            <p>In the first column, 1/5 and 0/6 each accommodate four people within the PMV band, and 3/3 accommodates three. These counts give 0 in the top row and +1 in the bottom row. In this assumed case (1.1 met and Zone 1/2 air speeds of 0.30/0.15 m/s), four people fit the band only in Zone 2. The current allocation can offer just three of them a desk there.</p>
+            <table class="headcounts">
+              <caption>People within the PMV band (out of 6)</caption>
+              <thead><tr><th scope="col">Scenarios</th><th scope="col">3/3 <small>Current</small></th><th scope="col">2/4 <small>Alternative</small></th><th scope="col">1/5 <small>Pilot</small></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>3</td><td class="gain">4</td><td class="gain">4</td></tr>
+                <tr><th scope="row">2</th><td>5</td><td class="gain">6</td><td class="gain">6</td></tr>
+                <tr><th scope="row">5</th><td>2</td><td>2</td><td>2</td></tr>
+                <tr><th scope="row">16</th><td>4</td><td>4</td><td>4</td></tr>
+                <tr><th scope="row">1</th><td>6</td><td>6</td><td>6</td></tr>
+              </tbody>
+            </table>
+            <p class="note">The 25 held-out scenarios are grouped by identical counts under managed seating. The PMV band is −0.5 to +0.5.</p>
+            <h3>How does three become four?</h3>
+            <p>In the first row (1.1 met and Zone 1/2 air speeds of 0.30/0.15 m/s), four people fit the band only in Zone 2. The 3/3 allocation can offer just three of them a desk there. Both 2/4 and 1/5 have room for all four.</p>
             <h3>Why pilot 1/5?</h3>
             <p>On M1’s selection grid, 1/5 leads 2/4 by 188 to 185 total in-band assignments. It ties 0/6 and requires one fewer redesignation. All three splits tie in the common hold-out. The three gains against 3/3 fall below the original 13-of-25 benchmark for permanent reassignment. Pilot 1/5 for one booking cycle, subject to confirming two desks can change. Measure desk-height temperature and air speed and observe actual seat choice before making it permanent.</p>
             <div class="actions"><a href="a4-assets/object-card.pdf?v=pilot">Open the Object Card (PDF)</a></div>
@@ -151,9 +165,10 @@
             <p>Run the notebook to regenerate the PMV inputs and scores, the seven-way comparison, the paired hold-out table and the Object Card’s key figure. In the reproducibility copy, select <strong>Runtime → Run all</strong> and check for <code>Reference checks PASS</code>.</p>
             <div class="actions">
               <a class="primary" href="https://colab.research.google.com/drive/1pKEpILCwt3IJi-RQPUOzvYob_VLag1WU?usp=sharing">Open the shared Google Colab</a>
-              <a href="a4-assets/kb723-m0-m1.ipynb" download>Download the reproducibility notebook</a>
+              <a href="a4-assets/kb723-m0-m1.ipynb?v=pilot" download>Download the reproducibility notebook</a>
               <a href="a4-assets/reproducibility-capsule.zip?v=pilot" download>Download the full capsule (ZIP)</a>
               <a href="a4-assets/held-out-paired.csv" download>Download the paired results (CSV)</a>
+              <a href="a4-assets/held-out-all-splits.csv" download>Download all held-out counts by allocation (CSV)</a>
             </div>
             <p class="note">The reproducibility copy was executed locally. Its CBE implementation and scenario inputs are bundled in the notebook and documented in the capsule.</p>
           </div>
@@ -167,7 +182,7 @@
           <div class="module-body">
             <ol class="feedback">
               <li><h3>Use a real room and explain who the model represents</h3><p><strong>A3 review.</strong> The synthetic room and profiles made the design implication difficult to interpret.</p><p><strong>A4 revision.</strong> Use the known desk layout and current 3/3 allocation in KB723. Hold mean clothing insulation at 0.7 clo and vary the clothing mix explicitly. Actual occupant preferences and desk conditions remain open questions.</p></li>
-              <li><h3>Show how the result was produced</h3><p><strong>A3 review.</strong> It was difficult to connect the reported mean PMV exceedance to the recommended configuration.</p><p><strong>A4 revision.</strong> Show the absolute counts behind each difference for one named scenario. Use the number of people within the PMV band as the decision metric. PMV exceedance is the distance outside the band, so a higher value indicates a larger departure.</p></li>
+              <li><h3>Show how the result was produced</h3><p><strong>A3 and A4 review.</strong> It was difficult to connect the reported mean PMV exceedance to the recommended configuration, or to infer the headcounts from a difference chart.</p><p><strong>A4 revision.</strong> Show absolute headcounts for 3/3, 2/4 and 1/5. Group identical outcomes and explain a named operating scenario. Use the number of people within the PMV band as the decision metric. PMV exceedance is the distance outside the band, so a higher value indicates a larger departure.</p></li>
               <li><h3>Make the designer’s judgment visible</h3><p><strong>A3 review.</strong> The report made the workflow clearer than the author’s design position.</p><p><strong>A4 revision.</strong> Select 1/5 as a reversible trial. Three simulated gains with zero losses support testing the change. That result falls short of the original 13-of-25 benchmark for permanent adoption. Check which desks can change and how the room operates before committing.</p></li>
             </ol>
           </div>
