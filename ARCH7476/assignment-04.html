@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ARCH7476 Assignment 04 compares two levels of occupant information for a six-hot-desk allocation in KB723. Explore the case, evidence, and reproducible PMV workflow.">
+  <title>Assignment 04 · Occupant Information and Hot Desks | Di Zhang</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f2ed;
+      --surface: #fffefa;
+      --ink: #20342e;
+      --muted: #4b5e55;
+      --green: #146752;
+      --wash: #e2ece5;
+      --line: #c7d3ca;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    .wrap { width: min(100% - 2.25rem, 68rem); margin-inline: auto; }
+    .sitebar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.05rem; border-bottom: 1px solid var(--line); }
+    .sitebar a { font-weight: 650; }
+    .sitebar span, .note, figcaption { color: var(--muted); font-size: .93rem; }
+    header.hero { padding-top: clamp(2.2rem, 6vw, 5rem); }
+    .kicker { margin: 0; color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 17ch; margin: .55rem 0 .9rem; font-size: clamp(2.45rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.042em; text-wrap: balance; }
+    h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); letter-spacing: -.02em; line-height: 1.17; }
+    h3 { margin: 1.2rem 0 .35rem; font-size: 1.12rem; }
+    p, ul, ol { margin-block: .5rem 1rem; }
+    .lead { max-width: 62ch; font-size: clamp(1.05rem, 2.2vw, 1.22rem); }
+    .decision { max-width: 76ch; padding: .75rem 1rem; margin: 1.3rem 0; background: var(--wash); border-left: 4px solid var(--green); }
+    .overview { margin-top: 2.25rem; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--line); }
+    figcaption { margin-top: .5rem; }
+    .modules { padding-block: 2.45rem 4rem; }
+    .modules > .note { margin-block: .45rem 1.1rem; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; margin-block: .6rem; }
+    details[open] { border-color: #90aa9b; }
+    summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .95rem clamp(.85rem, 3vw, 1.55rem); border-radius: .6rem; cursor: pointer; list-style: none; font-weight: 700; line-height: 1.3; }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, details[open] > summary { background: var(--wash); }
+    details[open] > summary { border-radius: .6rem .6rem 0 0; }
+    .module-title { display: block; font-size: clamp(1.1rem, 2.7vw, 1.33rem); }
+    .module-subtitle { display: block; margin-top: .27rem; color: var(--muted); font-size: .92rem; font-weight: 400; }
+    .toggle-icon { display: grid; place-items: center; border: 1px solid #90aa9b; width: 2rem; height: 2rem; border-radius: 50%; color: var(--green); font-size: 1.18rem; }
+    .toggle-icon::before { content: "+"; }
+    details[open] .toggle-icon::before { content: "−"; }
+    .module-body { padding: .85rem clamp(.85rem, 3vw, 1.55rem) 1.5rem; }
+    .module-body > p, .module-body > ul, .module-body > ol { max-width: 76ch; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; margin-block: .85rem; }
+    .actions a { font-weight: 650; overflow-wrap: anywhere; }
+    .primary { background: var(--green); border-radius: .35rem; color: #fff; padding: .4rem .72rem; }
+    .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .feedback { padding-left: 1.45rem; }
+    .feedback h3 { margin-top: .9rem; }
+    .feedback p { margin-top: .28rem; }
+    footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); }
+    @media (max-width: 42rem) { .slides { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="sitebar" aria-label="Coursework navigation">
+      <a href="../index.html#arch7476">← ARCH7476 coursework</a>
+      <span>Di Zhang · Assignment 04</span>
+    </nav>
+    <main>
+      <header class="hero">
+        <p class="kicker">Evidence-Backed Design Workflow · PeopleComfort</p>
+        <h1>How much occupant information does this design decision need?</h1>
+        <p class="lead">A case study in KB723 tests whether accounting for clothing variation changes how six bookable desks should be allocated across two zones.</p>
+        <p class="decision"><strong>Keep the current 3/3 split for now.</strong> The richer model selects a different allocation, and the two models’ selections cover the same number of people in all 25 held-out scenarios under managed seating.</p>
+        <a href="#components">Browse the six components ↓</a>
+      </header>
+
+      <figure class="overview">
+        <a href="a4-assets/research-overview.png" aria-label="Open the full-size research overview">
+          <img src="a4-assets/research-overview.png" alt="Research overview: M0 selects 0/6 and M1 selects 1/5. The two choices tie in 25 held-out scenarios. Keep 3/3 and check conditions and actual desk choice." width="2560" height="1632">
+        </a>
+        <figcaption>Decision workflow from the shared case to the paired test and future design evidence.</figcaption>
+      </figure>
+
+      <section id="components" class="modules" aria-labelledby="components-heading">
+        <h2 id="components-heading">Assignment components</h2>
+        <p class="note">Select any component to read it in place.</p>
+
+        <details id="practice-case">
+          <summary>
+            <span><span class="module-title">Practice Case</span><span class="module-subtitle">Two slides · the room, seven allocations and the decision</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <p>KB723 is one open room with 16 physical desks in each analytical zone. The office can allocate six bookable desks in seven ways, from 0/6 to 6/0. The current allocation is 3/3.</p>
+            <div class="slides">
+              <figure>
+                <a href="a4-assets/practice-case-1.png" aria-label="Open Practice Case slide 1 at full size"><img src="a4-assets/practice-case-1.png" alt="Room schematic and the seven possible allocations, labeled with the M0 choice, the M1 choice and the current split." width="1280" height="720" loading="lazy"></a>
+                <figcaption>Slide 1 · Space, capacity and the two model choices.</figcaption>
+              </figure>
+              <figure>
+                <a href="a4-assets/practice-case-2.png" aria-label="Open Practice Case slide 2 at full size"><img src="a4-assets/practice-case-2.png" alt="In the 25 held-out scenarios, M1 and M0 always tie. M1 improves on 3/3 by one person in three scenarios." width="1280" height="720" loading="lazy"></a>
+                <figcaption>Slide 2 · Paired test, recommendation and next action.</figcaption>
+              </figure>
+            </div>
+            <div class="actions"><a href="a4-assets/practice-case.pptx" download>Download the two slides (PowerPoint)</a></div>
+          </div>
+        </details>
+
+        <details id="research-brief">
+          <summary>
+            <span><span class="module-title">Research Brief</span><span class="module-subtitle">Two pages · method, interpretation and future evidence</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <p>This retrospective redesign uses PeopleComfort to compare designs chosen with different levels of occupant information. M0 assumes six people at 0.7 clo. M1 tests two mixtures of 0.5, 0.7 and 0.9 clo, both with the same 0.7 clo mean.</p>
+            <p>Both models use the same 25 selection scenarios. The chosen allocations are then locked and assessed against the current split with a common clothing mix across 25 held-out scenarios. The metric is the number of people who can be matched to a desk within |PMV| ≤ 0.5. The clothing and room conditions are assumed.</p>
+            <p><strong>Future design evidence.</strong> M2 uses anonymous thermal preferences to inform the capacity of each zone. M3 pairs timed bookings and stays with FCU operating records to test time-based capacity or cooling.</p>
+            <div class="actions"><a href="a4-assets/research-brief.pdf">Read the full brief (PDF)</a><a href="a3-peoplecomfort-research.html">Read the A3 study</a></div>
+          </div>
+        </details>
+
+        <details id="object-card">
+          <summary>
+            <span><span class="module-title">Object Card</span><span class="module-subtitle">One page · the paired result and what to do next</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <figure>
+              <img src="a4-assets/paired-evidence.png" alt="Each column is a held-out scenario. Compared with M0, M1 has 25 ties. Compared with the current split, M1 adds one person three times and ties 22 times." width="2120" height="544" loading="lazy">
+              <figcaption>Change in people within the PMV band under managed seating.</figcaption>
+            </figure>
+            <p>Reallocate if at least 13 of 25 held-out scenarios each gain one or more people relative to 3/3, with zero losses. The three gains fall below that threshold. The next check is desk-height temperature, air speed and actual desk choice.</p>
+            <div class="actions"><a href="a4-assets/object-card.pdf">Open the Object Card (PDF)</a></div>
+          </div>
+        </details>
+
+        <details id="reproducibility-capsule">
+          <summary>
+            <span><span class="module-title">Reproducibility Capsule</span><span class="module-subtitle">Colab notebook, code and benchmark outputs</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <p>Run the notebook to regenerate the PMV inputs and scores, the seven-way comparison, the paired hold-out table and the Object Card’s key figure. In the reproducibility copy, select <strong>Runtime → Run all</strong> and check for <code>Reference checks PASS</code>.</p>
+            <div class="actions">
+              <a class="primary" href="https://colab.research.google.com/drive/1pKEpILCwt3IJi-RQPUOzvYob_VLag1WU?usp=sharing">Open the shared Google Colab</a>
+              <a href="a4-assets/kb723-m0-m1.ipynb" download>Download the reproducibility notebook</a>
+              <a href="a4-assets/reproducibility-capsule.zip" download>Download the full capsule (ZIP)</a>
+              <a href="a4-assets/held-out-paired.csv" download>Download the paired results (CSV)</a>
+            </div>
+            <p class="note">The reproducibility copy was executed locally. Its CBE implementation and scenario inputs are bundled in the notebook and documented in the capsule.</p>
+          </div>
+        </details>
+
+        <details id="feedback-and-revision-ledger">
+          <summary>
+            <span><span class="module-title">Feedback + Revision Ledger</span><span class="module-subtitle">Three A3 review points and the resulting A4 revisions</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <ol class="feedback">
+              <li><h3>Use a real room and explain who the model represents</h3><p><strong>A3 review.</strong> The synthetic room and profiles made the design implication difficult to interpret.</p><p><strong>A4 revision.</strong> Use the known desk layout and current 3/3 allocation in KB723. Hold mean clothing insulation at 0.7 clo and vary the clothing mix explicitly. Actual occupant preferences and desk conditions remain open questions.</p></li>
+              <li><h3>Give small numerical differences a design scale</h3><p><strong>A3 review.</strong> A slight difference in mean PMV exceedance could be sensitive to the assumed population.</p><p><strong>A4 revision.</strong> Evaluate the number of people within the PMV band in common held-out scenarios. Set a practical gate of at least one extra person in a majority of scenarios, with no losses, before recommending a change.</p></li>
+              <li><h3>Make the designer’s judgment visible</h3><p><strong>A3 review.</strong> The report made the workflow clearer than the author’s design position.</p><p><strong>A4 revision.</strong> Favor the option that requires fewer redesignations when model scores tie. Keep 3/3 for now and identify which measurements and behavior evidence would support reopening the decision.</p></li>
+            </ol>
+          </div>
+        </details>
+
+        <details id="reflection-note">
+          <summary>
+            <span><span class="module-title">Reflection Note</span><span class="module-subtitle">What changed, what remains uncertain and what transfers</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <h3>What changed</h3>
+            <p>I moved from ranking abstract configurations to deciding whether to change six existing desk designations in KB723. Modeling clothing variation made 1/5 competitive with 0/6 and allowed one fewer change to the current designations. The held-out scenarios gave both choices equal PMV coverage under managed seating.</p>
+            <h3>What I would check next</h3>
+            <p>I would keep 3/3 and check desk-height temperature and air speed during normal FCU operation, then observe how people choose seats. The clothing-blind seating test changes the comparison, so the booking rule matters to any recommendation. Anonymous preference votes could inform the number of desks in each zone. Timed booking and room-use data could support adjustments by time of day.</p>
+            <h3>What transfers</h3>
+            <p>For another shared space, I would define the decision and a practical threshold first. I would compare a simple occupant model and a richer one using the same alternatives, then test their choices against the same conditions before asking for more data.</p>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="note"><a href="../index.html#arch7476">Return to ARCH7476 coursework</a> · <a href="https://caadfutures2025.hku.hk/ARCH7476/assignments/assignment-04.html">Course assignment brief</a></footer>
+  </div>
+  <script>
+    function openLinkedComponent() {
+      const component = document.getElementById(location.hash.slice(1));
+      if (component instanceof HTMLDetailsElement) {
+        component.open = true;
+        component.scrollIntoView();
+      }
+    }
+    openLinkedComponent();
+    window.addEventListener('hashchange', openLinkedComponent);
+  </script>
+</body>
+</html>
