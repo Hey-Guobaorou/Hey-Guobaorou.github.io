@@ -1,0 +1,67 @@
+{
+  "executed_utc": "2026-12-07T11:35:00Z",
+  "is_default_config": true,
+  "runtime": {
+    "python": "3.12.12",
+    "node": "v24.11.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "peoplecomfort_version": "0.2.0",
+    "peoplecomfort_lineage": "Vendored PeopleComfort 0.2.0 (A3 lineage) + pinned CBE comfort_tool"
+  },
+  "engine": {
+    "repo": "https://github.com/CenterForTheBuiltEnvironment/comfort_tool",
+    "commit": "e809c965dd6eb2e785bf4851de2149c7a1d3c299",
+    "retrieved": "2026-11-18",
+    "mode": "CBE pmvElevatedAirspeed; self-generated air speed ON; wme=0",
+    "hashes": {
+      "comfort-models.js": "6cd28dea355e3f20b49e8d2403002d125193b95968ab390f4baf793959bcffdd",
+      "psychrometrics.js": "e131ba938f51acb0c78b32350b100c571cbb9364281845130e4de20f74d810f7",
+      "util.js": "ebd692223075bf3af3283961e2b04c74451aea7d74bb158ecacca7b216e43a46"
+    }
+  },
+  "engine_archive_sha256": "1531337d4d4733e8cf9e97e91b1ba0ade696afb099079959d163752964f3f7ed",
+  "verification_checks": [
+    {
+      "check": "Independent pure-Python ISO 7730 Fanger PMV (12 still-air cases, met=1.0)",
+      "expected": "max |CBE - ISO7730| < 0.015",
+      "observed": "max |diff| = 0.00127",
+      "status": "PASS"
+    },
+    {
+      "check": "Monotonic elevated air-speed cooling (0.10 -> 0.30 m/s)",
+      "expected": "PMV non-increasing with air speed across all baseline cases",
+      "observed": "All 12 (met x T x clo) curves monotonically non-increasing",
+      "status": "PASS"
+    },
+    {
+      "check": "External pythermalcomfort cross-check",
+      "expected": "max |CBE - pythermalcomfort| < 0.02 (when installed)",
+      "observed": "SKIPPED locally (pythermalcomfort not installed; pure-Python ISO 7730 check PASS)",
+      "status": "SKIPPED"
+    },
+    {
+      "check": "Allocator invariant: PeopleComfort core.allocate == closed-form == exhaustive combinations",
+      "expected": "0 mismatches across all 7 splits x 50 scenarios x 4 mixes x 2 bands",
+      "observed": "2800 / 2800 exact matches",
+      "status": "PASS"
+    },
+    {
+      "check": "Room-wide conservation invariant (32 desks under M0 uniform 0.7 clo)",
+      "expected": "All 7 splits yield identical 32-person total (zero-sum transfer)",
+      "observed": "All 7 splits identical at 800/1600",
+      "status": "PASS"
+    },
+    {
+      "check": "Temperature-swap mirror symmetry (22.5/23.5 vs 23.5/22.5 C)",
+      "expected": "Totals mirror identically (z1/z2 <-> z2/z1) for both M0 and M1",
+      "observed": "M0 pick 0/6 <-> 6/0; M1 pick 2/4 <-> 4/2",
+      "status": "PASS"
+    },
+    {
+      "check": "Default A4 v2 parameter profile active",
+      "expected": "Full 27-regime (3 T_mean x 9 Delta_T) x 50 factorial scenarios completed",
+      "observed": "27 regimes x 50 scenarios; baseline M0=0/6, M1=2/4",
+      "status": "PASS"
+    }
+  ]
+}

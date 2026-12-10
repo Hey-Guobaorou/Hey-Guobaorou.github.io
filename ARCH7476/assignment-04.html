@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ARCH7476 Assignment 04 compares two levels of occupant information for a six-hot-desk allocation in KB723. Explore the case, evidence, and reproducible PMV workflow.">
-  <title>Assignment 04 · Occupant Information and Hot Desks | Di Zhang</title>
+  <meta name="description" content="ARCH7476 Assignment 04 v2 (CAD-traced HKU KB723): measure-first thermal comfort workflow comparing 32-desk room accounting, 27 thermal regimes, and FCU setpoint adjustment against hot-desk reallocation.">
+  <title>Assignment 04 · Hold 3/3, Measure KB723 First | Di Zhang</title>
   <style>
     :root {
       color-scheme: light;
@@ -14,6 +14,8 @@
       --muted: #4b5e55;
       --green: #146752;
       --wash: #e2ece5;
+      --coral: #b83f2b;
+      --coral-wash: #fbe9e5;
       --line: #c7d3ca;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -26,17 +28,17 @@
     .sitebar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.05rem; border-bottom: 1px solid var(--line); }
     .sitebar a { font-weight: 650; }
     .sitebar span, .note, figcaption { color: var(--muted); font-size: .93rem; }
-    header.hero { padding-top: clamp(2.2rem, 6vw, 5rem); }
+    header.hero { padding-top: clamp(2.2rem, 6vw, 4.6rem); }
     .kicker { margin: 0; color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { max-width: 17ch; margin: .55rem 0 .9rem; font-size: clamp(2.45rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.042em; text-wrap: balance; }
+    h1 { max-width: 20ch; margin: .55rem 0 .9rem; font-size: clamp(2.2rem, 5.4vw, 4.1rem); line-height: 1.06; letter-spacing: -.038em; text-wrap: balance; }
     h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); letter-spacing: -.02em; line-height: 1.17; }
     h3 { margin: 1.2rem 0 .35rem; font-size: 1.12rem; }
     p, ul, ol { margin-block: .5rem 1rem; }
-    .lead { max-width: 62ch; font-size: clamp(1.05rem, 2.2vw, 1.22rem); }
-    .decision { max-width: 76ch; padding: .75rem 1rem; margin: 1.3rem 0; background: var(--wash); border-left: 4px solid var(--green); }
-    .overview { margin-top: 2.25rem; }
+    .lead { max-width: 68ch; font-size: clamp(1.03rem, 2.1vw, 1.18rem); }
+    .decision { max-width: 78ch; padding: .85rem 1.05rem; margin: 1.3rem 0; background: var(--wash); border-left: 4px solid var(--green); }
+    .overview { margin-top: 2.1rem; }
     figure { margin: 0; }
-    figure img { display: block; width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--line); }
+    figure img { display: block; width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--line); background: #fff; }
     figcaption { margin-top: .5rem; }
     .modules { padding-block: 2.45rem 4rem; }
     .modules > .note { margin-block: .45rem 1.1rem; }
@@ -52,22 +54,24 @@
     .toggle-icon::before { content: "+"; }
     details[open] .toggle-icon::before { content: "−"; }
     .module-body { padding: .85rem clamp(.85rem, 3vw, 1.55rem) 1.5rem; }
-    .module-body > p, .module-body > ul, .module-body > ol { max-width: 76ch; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; margin-block: .85rem; }
+    .module-body > p, .module-body > ul, .module-body > ol { max-width: 78ch; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.15rem; margin-block: .95rem; }
     .actions a { font-weight: 650; overflow-wrap: anywhere; }
-    .primary { background: var(--green); border-radius: .35rem; color: #fff; padding: .4rem .72rem; }
-    .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
-    .headcounts { width: 100%; max-width: 47rem; margin: .6rem 0 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: center; }
+    .primary { background: var(--green); border-radius: .35rem; color: #fff; padding: .42rem .78rem; text-decoration: none; }
+    .primary:hover { opacity: .92; }
+    .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+    .single-fig { margin-top: 1rem; }
+    .headcounts { width: 100%; max-width: 54rem; margin: .7rem 0 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: center; font-size: .95rem; }
     .headcounts caption { text-align: left; font-weight: 700; padding-bottom: .45rem; }
-    .headcounts th, .headcounts td { padding: .44rem .3rem; border-bottom: 1px solid var(--line); }
+    .headcounts th, .headcounts td { padding: .45rem .35rem; border-bottom: 1px solid var(--line); }
     .headcounts thead th { vertical-align: top; }
     .headcounts small { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
     .headcounts .gain { background: var(--wash); color: var(--green); font-weight: 700; }
-    .headcounts tfoot { background: var(--wash); font-weight: 700; }
-    .headcounts tfoot th { text-align: left; }
+    .headcounts .warn { background: var(--coral-wash); color: var(--coral); font-weight: 700; }
     .feedback { padding-left: 1.45rem; }
-    .feedback h3 { margin-top: .9rem; }
+    .feedback h3 { margin-top: .95rem; }
     .feedback p { margin-top: .28rem; }
+    code { font-size: .9em; background: #eef3ef; padding: .1rem .32rem; border-radius: .25rem; }
     footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); }
     @media (max-width: 42rem) { .slides { grid-template-columns: 1fr; } }
   </style>
@@ -76,155 +80,198 @@
   <div class="wrap">
     <nav class="sitebar" aria-label="Coursework navigation">
       <a href="../index.html#arch7476">← ARCH7476 coursework</a>
-      <span>Di Zhang · Assignment 04</span>
+      <span>Di Zhang · Assignment 04 (v2 · CAD-Traced)</span>
     </nav>
     <main>
       <header class="hero">
-        <p class="kicker">Evidence-Backed Design Workflow · PeopleComfort</p>
-        <h1>How much occupant information does this design decision need?</h1>
-        <p class="lead">A case study in KB723 tests whether accounting for clothing variation changes how six bookable desks should be allocated across two zones.</p>
-        <p class="decision"><strong>Pilot a 2/4 split in the next booking cycle.</strong> Across the 25 simulated room conditions, M1 gives 0/6, 1/5 and 2/4 the same top score of 94 out of 150. The current 3/3 scores 91. Of the tied options, 2/4 needs the fewest desk changes.</p>
-        <a href="#components">Browse the six components ↓</a>
+        <p class="kicker">Evidence-Backed Design Workflow · HKU KB723 · PeopleComfort 0.2.0</p>
+        <h1>Hold 3/3 today; measure KB723 first — test FCU +1.5 °C before moving desks</h1>
+        <p class="lead">Rebuilt after a five-critic audit and traced to the HKU KB723 (RPG Room 723) CAD floor plan: testing whether occupant clothing variation justifies reallocating six hot desks once all 32 desks, 27 thermal regimes, booking realism, and FCU setpoint changes are counted.</p>
+        <p class="decision"><strong>Decision (v2): Hold the current 3/3 split today and log desk-height temperature &amp; air speed at S1–S6 for 5 working days.</strong> At assumed 22.5/23.5 °C (50 full-factorial conditions), shifting 3/3 → 2/4 adds only <strong>+6/300</strong> for six managed hot desks, while displacing one fixed-desk colleague from Zone 2 into cooler Zone 1 causes a <strong>net 32-desk room loss of −7.3/1600</strong> (0.7 clo pass rate drops 80% → 20%) and leaves the 0.5 clo tail at 10% (worst PMV −1.56). Raising FCU mean temperature <strong>+1.5 °C</strong> (holding 3/3) gains <strong>+455.3/1600</strong> room-wide and lifts the 0.5 clo tail from <strong>10% → 74%</strong> with zero desk moves.</p>
+        <a href="#components">Browse the seven v2 components ↓</a>
       </header>
 
       <figure class="overview">
-        <a href="a4-assets/research-overview.png?v=m1-222" aria-label="Open the full-size research overview">
-          <img src="a4-assets/research-overview.png?v=m1-222" alt="Both models rank seven layouts using 25 room conditions and one group of six users per condition. M0 selects 0/6. M1 selects 2/4 from three tied leaders because it needs the fewest desk changes." width="2560" height="1632">
+        <a href="a4-assets/research-overview.png?v=a4-v2-cad" aria-label="Open the full-size A4 v2 measure-first framework overview">
+          <img src="a4-assets/research-overview.png?v=a4-v2-cad" alt="A4 v2 measure-first decision-gate workflow: inputs and ASHRAE 55 / ISO 7730 standards, 27-regime 2D grid, CBE plus pure-Python ISO 7730 verification, 6-hot and 32-desk room accounting, flip-threshold and FCU +1.5 C comparison, and 5-day measurement gate." width="2900" height="1520">
         </a>
-        <figcaption>Decision workflow from the shared case through scoring and selection.</figcaption>
+        <figcaption>A4 v2 measure-first decision-gate workflow — 27 thermal regimes, full 32-desk room accounting, decoupled verification, and governance revert rules.</figcaption>
       </figure>
 
       <section id="components" class="modules" aria-labelledby="components-heading">
-        <h2 id="components-heading">Assignment components</h2>
-        <p class="note">Select any component to read it in place.</p>
+        <h2 id="components-heading">Assignment components (v2)</h2>
+        <p class="note">Select any component to read it in place or download the pinned release files (Git tag <code>a4-v2-submission</code>).</p>
 
-        <details id="practice-case">
+        <details id="practice-case" open>
           <summary>
-            <span><span class="module-title">Practice Case</span><span class="module-subtitle">Two slides · the room, seven allocations and the decision</span></span>
+            <span><span class="module-title">Practice Case &amp; CAD-Traced Plan</span><span class="module-subtitle">Two slides · CAD-grounded 32-desk plan (RPG Room 723), S1–S6 sensors, 27 regimes &amp; FCU lever</span></span>
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
-            <p>KB723 is an open-plan workspace with 32 desks, six of which are currently available to book as hot desks. Each year, the department assigns fixed workstations and designates which desks are available for hot-desk booking.</p>
+            <p>HKU KB723 (<code>RPG ROOM 723</code>) is a 32-desk open-plan workspace arranged in 4×8 back-to-back bays split by a central north–south cross-aisle: 16 desks in <strong>Zone 2 (left, Window / Perimeter Bay</strong> along the <code>VB31</code> façade and three external shading fins) and 16 desks in <strong>Zone 1 (right, Interior / Core Bay</strong> beside the double <code>EXIT</code> door, <code>+2.15 FFL</code> glazed corridor partition, and pantry/sink). Six desks are bookable hot desks (currently 3/3) and 26 are fixed workstations.</p>
             <div class="slides">
               <figure>
-                <a href="a4-assets/practice-case-1.png?v=m1-222" aria-label="Open Practice Case slide 1 at full size"><img src="a4-assets/practice-case-1.png?v=m1-222" alt="Room schematic and seven desk splits. Six identical icons show M0 at 0.7 clo each. M1 shows two people at 0.5 clo, two at 0.7 and two at 0.9. Both groups average 0.7 clo." width="1280" height="720" loading="lazy"></a>
-                <figcaption>Slide 1 · Desk splits and the six-user clothing comparison for M0 and M1.</figcaption>
+                <a href="a4-assets/practice-case-1.png?v=a4-v2-cad" aria-label="Open Practice Case slide 1 at full size"><img src="a4-assets/practice-case-1.png?v=a4-v2-cad" alt="Slide 1: Hold 3/3 today; measure KB723 before moving workstations. CAD-traced 32-desk plan with Zone 2 window bay, Zone 1 core bay, F14* to H3* boundary swap, ceiling FCU diffusers, S1-S6 sensors, site photo, and proposed governance gate." width="1920" height="1080" loading="lazy"></a>
+                <figcaption>Slide 1 · CAD-traced KB723 zoned plan, site photo, boundary swap <code>F14* ↔ H3*</code>, and governance gate.</figcaption>
               </figure>
               <figure>
-                <a href="a4-assets/practice-case-2.png?v=m1-222" aria-label="Open Practice Case slide 2 at full size"><img src="a4-assets/practice-case-2.png?v=m1-222" alt="Method and all seven scores. Both columns are out of 150. M1 gives 0/6, 1/5 and 2/4 a score of 94, and 3/3 scores 91. The 2/4 option wins the tie with one desk change." width="1280" height="720" loading="lazy"></a>
-                <figcaption>Slide 2 · The 25 room conditions, seven scores and the one-desk tie-break.</figcaption>
+                <a href="a4-assets/practice-case-2.png?v=a4-v2-cad" aria-label="Open Practice Case slide 2 at full size"><img src="a4-assets/practice-case-2.png?v=a4-v2-cad" alt="Slide 2: FCU +1.5 C (+455) beats desk reallocation (-7.3 at 2/4). 27-regime flip-distance heatmap and bar chart comparing 6 hot desks, all 32 desks, and 0.5 clo tail." width="1920" height="1080" loading="lazy"></a>
+                <figcaption>Slide 2 · 27-regime flip-distance map (<code>|ΔT| ≥ 1.0 °C</code>, warm reversal at 26 °C) and FCU +1.5 °C benchmark.</figcaption>
               </figure>
             </div>
-            <div class="actions"><a href="a4-assets/practice-case.pptx?v=m1-222" download>Download the two slides (PowerPoint)</a></div>
-          </div>
-        </details>
-
-        <details id="research-brief">
-          <summary>
-            <span><span class="module-title">Research Brief</span><span class="module-subtitle">Two pages · method, interpretation and future evidence</span></span>
-            <span class="toggle-icon" aria-hidden="true"></span>
-          </summary>
-          <div class="module-body">
-            <p>KB723 is an open-plan workspace with 32 desks, six of which are currently available to book as hot desks. Each year, the department assigns fixed workstations and designates which desks are available for hot-desk booking.</p>
-            <p>This study uses PeopleComfort to compare desk layouts under two clothing representations. M0 has six people at 0.7 clo. M1 has two each at 0.5, 0.7 and 0.9 clo. Both groups average 0.7 clo and contribute six possible qualifying assignments per condition.</p>
-            <p>Both models rank all seven options on the same 25 room conditions. The five air speeds in each zone form 25 pairs. Each pair uses one of the two activity levels, alternating on the grid. The score sums how many people can be matched to desks meeting −0.5 &lt; PMV &lt; +0.5. The clothing and room conditions are assumed.</p>
-            <p><strong>Future design evidence.</strong> M2 uses anonymous thermal preferences to inform the capacity of each zone. M3 pairs timed bookings and stays with FCU operating records to test time-based capacity or cooling.</p>
-            <div class="actions"><a href="a4-assets/research-brief.pdf?v=m1-222">Read the full brief (PDF)</a><a href="a3-peoplecomfort-research.html">Read the A3 study</a></div>
+            <figure class="single-fig">
+              <a href="a4-assets/fig3_kb723_spatial_plan.png?v=a4-v2-cad" aria-label="Open full-resolution CAD-traced KB723 spatial plan"><img src="a4-assets/fig3_kb723_spatial_plan.png?v=a4-v2-cad" alt="CAD-traced architectural zoned plan of HKU KB723 showing 32 uniquely labeled desks F1-F26 and H1-H6, VB31 window wall with 3 shading fins, double EXIT door, glazed corridor partition, pantry/sink, ceiling FCU diffusers, S1-S6 sensors, and conditional boundary swap F14* to H3*." width="3068" height="1417" loading="lazy"></a>
+              <figcaption>CAD-traced KB723 architectural zoned plan (<a href="a4-assets/fig3_kb723_spatial_plan.svg?v=a4-v2-cad">vector SVG</a> · <a href="a4-assets/KB723_CAD_reference.jpg?v=a4-v2-cad">source CAD reference</a>). Numeric scale bar, compass orientation, exact 6 hot-desk IDs, and S1–S6 readings remain Gate 1 field checks.</figcaption>
+            </figure>
+            <div class="actions">
+              <a class="primary" href="a4-assets/practice-case.pptx?v=a4-v2-cad" download>Download Practice Case v2 (PPTX)</a>
+              <a href="a4-assets/fig3_kb723_spatial_plan.svg?v=a4-v2-cad" download>Download CAD-traced plan (SVG)</a>
+            </div>
           </div>
         </details>
 
         <details id="object-card">
           <summary>
-            <span><span class="module-title">Object Card</span><span class="module-subtitle">One page · decision, evidence, comparison, action and limit</span></span>
+            <span><span class="module-title">Object Card</span><span class="module-subtitle">One page · answer-first decision, 27-regime map, 32-desk balance, governance gate &amp; limits</span></span>
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
-            <h3>Decision · How should KB723 split its six hot desks?</h3>
-            <p>KB723 has 32 desks, including six open for booking. The department allocates fixed and bookable desks each year. This decision sets how many desks users can book in each zone.</p>
-            <h3>Evidence</h3>
-            <p>CBE computes PMV. PeopleComfort finds how many of six users can meet the criterion within each layout’s desk limits.</p>
-            <p><strong>25 room conditions and one six-person group per model.</strong> M0 uses six people at 0.7 clo. M1 uses two each at 0.5, 0.7 and 0.9 clo. Sum the qualified seat assignments across the 25 conditions for each layout.</p>
-            <h3>Comparison</h3>
-            <p>M0 ranks 0/6 first. M1 ties 0/6, 1/5 and 2/4 at 94. The 2/4 split is the least disruptive of those three options.</p>
+            <h3>Decision · Hold 3/3 today; measure KB723 first — test FCU +1.5 °C before moving desks</h3>
+            <p><strong>Plain terms:</strong> <strong>PMV</strong> predicts thermal sensation (ASHRAE 55 / ISO 7730 Category B comfort band = −0.5 to +0.5; Category A = ±0.2); <strong>clo</strong> = clothing insulation (0.5 light summer, 0.7 typical office, 0.9 jacket); <strong>M0</strong> = uniform 0.7 clo, <strong>M1</strong> = varied clothing (mean 0.7 clo).</p>
+            <figure class="single-fig">
+              <a href="a4-assets/fig1_object_card_decision.png?v=a4-v2-cad" aria-label="Open full-size Object Card evidence chart"><img src="a4-assets/fig1_object_card_decision.png?v=a4-v2-cad" alt="Panel A: 27-regime M1 flip-distance heatmap across T_mean 23.0, 24.5, 26.0 C and Delta T -2.0 to +2.0 C. Panel B: Comparison of Current 3/3, Move 1 desk to 2/4, and Raise FCU +1.5 C across 6 hot desks, all 32 desks, and 0.5 clo tail." width="2928" height="1140" loading="lazy"></a>
+              <figcaption>Dominant Object Card figure: 27-regime flip threshold (<code>|ΔT| ≥ 1.0 °C</code>, warm-side reversal to <code>4/2</code>) and 32-desk vs. FCU +1.5 °C comparison.</figcaption>
+            </figure>
             <table class="headcounts">
-              <caption>Cumulative PMV-qualified seat assignments <small>−0.5 &lt; PMV &lt; +0.5</small></caption>
-              <thead><tr><th scope="col">Zone 1 / Zone 2</th><th scope="col">M0 <small>out of 150</small></th><th scope="col">M1 <small>out of 150</small></th><th scope="col">Selection</th></tr></thead>
+              <caption>Baseline 22.5 / 23.5 °C across 50 full-factorial (met × v1 × v2) conditions <small>strict |PMV| &lt; 0.5</small></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Split<small>Zone 1 / Zone 2</small></th>
+                  <th scope="col">6 Hot · M0<small>out of 300</small></th>
+                  <th scope="col">6 Hot · M1 (2/2/2)<small>managed / 300</small></th>
+                  <th scope="col">All 32 Desks<small>M1 managed / 1600</small></th>
+                  <th scope="col">All 32 Desks<small>free booking / 1600</small></th>
+                  <th scope="col">Takeaway</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><th scope="row">0/6</th><td class="gain">120</td><td>94</td><td>M0 pick</td></tr>
-                <tr><th scope="row">1/5</th><td>105</td><td>94</td><td></td></tr>
-                <tr><th scope="row">2/4</th><td>90</td><td class="gain">94</td><td>M1 pick</td></tr>
-                <tr><th scope="row">3/3</th><td>75</td><td>91</td><td>Current</td></tr>
-                <tr><th scope="row">4/2</th><td>60</td><td>88</td><td></td></tr>
-                <tr><th scope="row">5/1</th><td>45</td><td>71</td><td></td></tr>
-                <tr><th scope="row">6/0</th><td>30</td><td>54</td><td></td></tr>
+                <tr><th scope="row">0/6</th><td class="gain">240</td><td>190</td><td>800.0</td><td>800.0</td><td>M0 6-hot pick (−34.0 on 32 desks)</td></tr>
+                <tr><th scope="row">1/5</th><td>210</td><td>190</td><td>813.3</td><td>800.0</td><td>Displaces 2 fixed desks (−20.7)</td></tr>
+                <tr><th scope="row">2/4</th><td>180</td><td>190 (+6)</td><td class="warn">826.7 (−7.3)</td><td>800.0</td><td>6-hot pick loses room-wide</td></tr>
+                <tr><th scope="row">3/3</th><td>150</td><td>184</td><td class="gain">834.0</td><td>800.0</td><td><strong>Hold today</strong> (+455.3 w/ FCU +1.5 °C)</td></tr>
+                <tr><th scope="row">4/2</th><td>120</td><td>178</td><td>841.3</td><td>800.0</td><td>Warm-regime (26 °C) / swapped-T pick</td></tr>
+                <tr><th scope="row">5/1</th><td>90</td><td>144</td><td>820.7</td><td>800.0</td><td></td></tr>
+                <tr><th scope="row">6/0</th><td>60</td><td>110</td><td>800.0</td><td>800.0</td><td></td></tr>
               </tbody>
             </table>
-            <p class="note">Both models total up to 25 × 6 = 150 qualified assignments. Rank splits within each model column.</p>
+            <p class="note">Without informed booking, free/random seating is identically <strong>800.0/1600 (50.0%)</strong> across all 7 splits. Under ISO 7730 Category A (±0.2), M1 balanced holds <strong>3/3 (84/300)</strong> even at 22.5/23.5 °C.</p>
             <div class="slides">
               <div>
-                <h3>Action</h3>
-                <p>Pilot M1’s 2/4 split for one booking cycle. Move one bookable desk designation from Zone 1 to Zone 2.</p>
+                <h3>Action &amp; Governance Gate</h3>
+                <p>Owner: Dept. Space/Facilities Coordinator + KB723 Lead. Log <code>S1–S6</code> desk-height T/v + 1-min occupant vote for 5 working days. If mean T ≤ 23.5 °C, test <strong>FCU +1.5 °C</strong> first while holding 3/3. Pilot a 1-desk boundary swap (<code>F14* ↔ H3*</code>) <em>only if</em> measured <code>|ΔT| ≥ 1.0 °C</code>, booking displays zone temperature, and a 0.9 clo fixed user volunteers; revert to 3/3 if &gt;20% Zone 1 cool-discomfort votes occur.</p>
               </div>
               <div>
-                <h3>Limit</h3>
-                <p>The ranking applies to the assumed room conditions and PMV-based seat matching. Check desk-height temperature, air speed and actual seat choice during the trial.</p>
+                <h3>Limits</h3>
+                <p>Thermal inputs (22.5/23.5 °C, MRT = Ta, 50% RH, 0.10–0.30 m/s, clothing mixes) are modeled scenarios, not desk measurements. CAD room layout is traced from HKU KB723 (RPG Room 723); numeric scale bar, façade orientation, and exact 6 hot-desk IDs await Gate 1 site verification.</p>
               </div>
             </div>
-            <p class="note"><strong>Sources</strong> · KB723 case description · <a href="https://cbe-berkeley.gitbook.io/thermal-comfort-tool/documentation/pmv">CBE PMV model</a> · <a href="#research-brief">Research Brief</a> · <a href="#reproducibility-capsule">Colab and reproducibility files</a></p>
-            <div class="actions"><a href="a4-assets/object-card.pdf?v=m1-222">Open the Object Card (PDF)</a></div>
+            <div class="actions"><a class="primary" href="a4-assets/object-card.pdf?v=a4-v2-cad">Open Object Card v2 (PDF)</a></div>
+          </div>
+        </details>
+
+        <details id="research-brief">
+          <summary>
+            <span><span class="module-title">Research Brief</span><span class="module-subtitle">Two pages · inputs/standards, 32-desk &amp; tail equity, 27 regimes, CAD plan &amp; verification log</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <p><strong>Full 50-condition factorial sweep:</strong> Replaces v1's 25-condition parity subsample with all <code>2 met × 5 v1 × 5 v2 = 50</code> equally weighted conditions across 27 thermal regimes (<code>T_mean ∈ {23.0, 24.5, 26.0} °C × ΔT ∈ {−2.0..+2.0} °C</code>). Reports M1 mixes separately — <code>M1_balanced (2/2/2)</code>, <code>M1_mild (1/4/1)</code>, and <code>M1_polarized (3/0/3)</code> — instead of pooling them into a hidden composite sum.</p>
+            <figure class="single-fig">
+              <a href="a4-assets/fig2_room32_and_tail.png?v=a4-v2-cad" aria-label="Open 32-desk accounting and displaced fixed-worker impact chart"><img src="a4-assets/fig2_room32_and_tail.png?v=a4-v2-cad" alt="Panel A: 7-split pass rate curves comparing M0, three disaggregated M1 mixes, 32-desk managed total, and flat 50% free booking. Panel B: Displaced fixed-worker pass rates by clothing (0.5, 0.7, 0.9 clo)." width="2784" height="1056" loading="lazy"></a>
+              <figcaption>Disaggregated M1 mixes, 32-desk room accounting, flat 50% free booking, and displaced fixed-worker impact (0.7 clo drops −60 pp; 0.5 clo tail stuck at 10%).</figcaption>
+            </figure>
+            <p><strong>Future M2 / M3 evidence:</strong> M2 collects anonymous occupant thermal preferences alongside 5-day <code>S1–S6</code> measurements; M3 pairs booking timestamps and stay durations with FCU operating logs to evaluate setpoint scheduling before permanent seat redesignation.</p>
+            <div class="actions">
+              <a class="primary" href="a4-assets/research-brief.pdf?v=a4-v2-cad">Read Research Brief v2 (PDF)</a>
+              <a href="a3-peoplecomfort-research.html">Read the A3 study</a>
+            </div>
+          </div>
+        </details>
+
+        <details id="ai-fact-checking-card">
+          <summary>
+            <span><span class="module-title">AI-Assisted Fact-Checking Card</span><span class="module-subtitle">One page · AI role disclosure, output verification matrix, prompt log &amp; failure log</span></span>
+            <span class="toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="module-body">
+            <p>Documents exact human vs. AI responsibilities for A4 v2: AI assisted with debugging v1's assertion lock, refactoring the Python/Colab engine, tracing the CAD layout into matplotlib, rendering figures/PDFs/slides, and running a five-critic audit. Every quantitative output was independently verified via a pure-Python ISO 7730:2005 Fanger PMV solver (<code>max |diff| = 0.00127</code>), <code>2,800/2,800</code> exact allocator matches, and custom swapped-T / ±0.2 stress tests.</p>
+            <p><strong>Failure log (transparent):</strong> Records v1's hardcoded assertion crash on swapped temperatures, cool-side-only bias, omitted 26 fixed desks, and an early v2 duplicate <code>F14</code> label and text overlap — all fixed and verified, while field <code>S1–S6</code> sensors, numeric CAD scale/compass orientation, and hosted Colab run remain explicitly marked <code>PENDING</code>.</p>
+            <div class="actions"><a class="primary" href="a4-assets/ai-fact-checking-card.pdf?v=a4-v2-cad">Open AI Fact-Checking Card v2 (PDF)</a></div>
           </div>
         </details>
 
         <details id="reproducibility-capsule">
           <summary>
-            <span><span class="module-title">Reproducibility Capsule</span><span class="module-subtitle">Colab notebook, code and benchmark outputs</span></span>
+            <span><span class="module-title">Reproducibility Capsule</span><span class="module-subtitle">Executed Colab notebook (no assertion lock), Python CLI, CSV/JSON tables &amp; SHA-256 checksum</span></span>
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
-            <p>Run the notebook to regenerate the 25 room conditions, PMV calculations, seven layout scores and the Object Card figure. Select <strong>Runtime → Run all</strong> and check for <code>Reference checks PASS</code>.</p>
+            <p>Open the pinned notebook (Git tag <code>a4-v2-submission</code>) and click <strong>Runtime → Run all</strong>. General mathematical invariants (ISO 7730 cross-check, monotonic air-speed cooling, exhaustive allocator equivalence, M0 32-desk conservation, and T-swap symmetry) always run, while default baseline assertions only trigger under default parameters — so editing temperatures (e.g., <code>23.5/22.5 °C</code>) or tightening <code>PRIMARY_PMV_LIMIT = 0.2</code> runs cleanly without crashing (<code>PASS (CUSTOM)</code>).</p>
             <div class="actions">
-              <a class="primary" href="https://colab.research.google.com/github/Hey-Guobaorou/Hey-Guobaorou.github.io/blob/main/ARCH7476/a4-assets/kb723-m0-m1.ipynb">Run the updated notebook in Colab</a>
-              <a href="a4-assets/kb723-m0-m1.ipynb?v=m1-222" download>Download the reproducibility notebook</a>
-              <a href="a4-assets/reproducibility-capsule.zip?v=m1-222" download>Download the full capsule (ZIP)</a>
-              <a href="a4-assets/selection-scores.csv?v=m1-222" download>Download scores for all seven splits (CSV)</a>
-              <a href="a4-assets/selection-scenarios.csv?v=m1-222" download>Download the 25 room conditions (CSV)</a>
-              <a href="a4-assets/selection-all-splits.csv?v=m1-222" download>Download the detailed headcounts (CSV)</a>
+              <a class="primary" href="https://colab.research.google.com/github/Hey-Guobaorou/Hey-Guobaorou.github.io/blob/a4-v2-submission/ARCH7476/a4-assets/KB723_A4_v2_Colab.ipynb">Run pinned v2 notebook in Colab (tag a4-v2-submission)</a>
+              <a href="a4-assets/KB723_A4_v2_Colab.ipynb?v=a4-v2-cad" download>Download executed notebook (.ipynb)</a>
+              <a href="a4-assets/KB723_A4_v2_Colab.py?v=a4-v2-cad" download>Download standalone script (.py)</a>
+              <a href="a4-assets/reproducibility-capsule.zip?v=a4-v2-cad" download>Download full capsule (ZIP)</a>
+              <a href="a4-assets/capsule_sha256.txt?v=a4-v2-cad">SHA-256 checksum</a>
+              <a href="a4-assets/run_manifest.json?v=a4-v2-cad">Run manifest (JSON)</a>
             </div>
-            <p class="note">This copy was executed locally. Its CBE implementation and scenario inputs are bundled in the notebook and documented in the capsule.</p>
+            <div class="actions">
+              <a href="a4-assets/regime_map_2d.csv?v=a4-v2-cad" download>regime_map_2d.csv</a>
+              <a href="a4-assets/baseline_7splits_comparison.csv?v=a4-v2-cad" download>baseline_7splits_comparison.csv</a>
+              <a href="a4-assets/displaced_fixed_and_tail_impact.csv?v=a4-v2-cad" download>displaced_fixed_and_tail_impact.csv</a>
+              <a href="a4-assets/fcu_vs_reallocation.csv?v=a4-v2-cad" download>fcu_vs_reallocation.csv</a>
+              <a href="a4-assets/pmv_baseline_table.csv?v=a4-v2-cad" download>pmv_baseline_table.csv</a>
+              <a href="a4-assets/scenarios_50.csv?v=a4-v2-cad" download>scenarios_50.csv</a>
+            </div>
+            <p class="note">Executed locally on Python 3.12.12 · Node v24.11.1 · PeopleComfort 0.2.0 · CBE commit <code>e809c96</code>. Capsule SHA-256: <code>da4beb5468a6b23e3bf9e5a8f320a43b8089302fd13f8a91a53be317067c06a7</code>.</p>
           </div>
         </details>
 
         <details id="feedback-and-revision-ledger">
           <summary>
-            <span><span class="module-title">Feedback + Revision Ledger</span><span class="module-subtitle">Three A3 review points and the resulting A4 revisions</span></span>
+            <span><span class="module-title">Feedback + Revision Ledger</span><span class="module-subtitle">Five-critic v1 audit rulings, CAD plan integration &amp; A3 → A4 v2 trace</span></span>
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
+            <p><strong>Course ledger summary:</strong> The five-critic review (Method Referee, Rerunner, Client, Occupant Advocate, Design Panel; 2 Dec 2026) found that v1's desk-move pilot was driven by an unmeasured cool-side 1 °C assumption, hid 26 unscored fixed colleagues and a severe 0.5 clo tail, pooled clothing mixes, lacked a CAD spatial plan and governance revert rule, and crashed on custom inputs. All five pushbacks were labelled <em>Grounded</em> and accepted in v2:</p>
             <ol class="feedback">
-              <li><h3>Use a real room and explain who the model represents</h3><p><strong>A3 review.</strong> The synthetic room and profiles made the design implication difficult to interpret.</p><p><strong>A4 revision.</strong> Use the known desk layout and current 3/3 allocation in KB723. Hold mean clothing insulation at 0.7 clo and vary the clothing mix explicitly. Actual occupant preferences and desk conditions remain open questions.</p></li>
-              <li><h3>Show how the result was produced</h3><p><strong>A3 and A4 review.</strong> It was difficult to connect the reported mean PMV exceedance to the recommended configuration, or to infer the headcounts from a difference chart.</p><p><strong>A4 revision.</strong> Show the seven cumulative scores from the same 25 conditions. State the score denominator for each model and compare alternatives within each column.</p></li>
-              <li><h3>Make the designer’s judgment visible</h3><p><strong>A3 review.</strong> The report made the workflow clearer than the author’s design position.</p><p><strong>A4 revision.</strong> Choose 2/4 for a reversible trial because it shares the top M1 score and takes only one desk change. Show the small modeled gain over 3/3 and collect evidence from the trial.</p></li>
+              <li><h3>Assumed cool-side 1 °C sets the answer → 27-regime 2D map &amp; flip threshold</h3><p>Replaced the single 22.5/23.5 °C pair with a 2D <code>T_mean × ΔT</code> sweep over all 50 factorial conditions. Proved M1 holds <code>3/3</code> for <code>|ΔT| ≤ 0.5 °C</code>, flips at <code>|ΔT| ≥ 1.0 °C</code>, and reverses to <code>4/2</code> at 26 °C.</p></li>
+              <li><h3>Pooled clothing mix hid sensitivity → Disaggregated mixes &amp; ±0.2 Cat A check</h3><p>Set <code>M1_balanced (2/2/2)</code> as primary and reported <code>M1_mild (1/4/1)</code> and <code>M1_polarized (3/0/3)</code> separately. Under ISO 7730 Category A (±0.2), M1 holds <code>3/3 (84/300)</code>.</p></li>
+              <li><h3>Six desks scored; 32 sit in the room → Full 32-desk accounting, free booking &amp; FCU lever</h3><p>Proved <code>3/3 → 2/4</code> loses <code>−7.3/1600</code> room-wide (displaced 0.7 clo drops 80% → 20%), free booking is 100% zero-sum (<code>800/1600</code>), and FCU <code>+1.5 °C</code> at <code>3/3</code> gains <code>+455.3/1600</code> while lifting the 0.5 clo tail from 10% → 74%.</p></li>
+              <li><h3>No spatial plan or governance revert rule → CAD-traced KB723 plan &amp; two-gate protocol</h3><p>Traced HKU KB723 (<code>RPG ROOM 723</code>) CAD layout with 32 unique IDs (<code>F1–F26, H1–H6</code>), left <code>VB31</code> façade + 3 shading fins, right <code>EXIT</code> / <code>+2.15 FFL</code> glazed partition / pantry, RCP diffusers, <code>S1–S6</code> sensors, central cross-aisle volunteer swap <code>F14* ↔ H3*</code>, named owner, and 20% revert rule.</p></li>
+              <li><h3>Hardcoded assertion lock &amp; unpinned run → Decoupled invariants, ISO 7730 check &amp; pinned tag</h3><p>Decoupled general invariants from default baseline signatures (swapped-T &amp; ±0.2 runs both <code>PASS (CUSTOM)</code>), added independent pure-Python ISO 7730 verification (<code>max |diff| = 0.00127</code>), saved executed notebook outputs, added AI Fact-Checking Card, and pinned Git tag <code>a4-v2-submission</code>.</p></li>
             </ol>
+            <div class="actions"><a href="a4-assets/A4_Revision_Ledger_v2.md?v=a4-v2-cad">Read full Revision Ledger (Markdown)</a></div>
           </div>
         </details>
 
         <details id="reflection-note">
           <summary>
-            <span><span class="module-title">Reflection Note</span><span class="module-subtitle">What changed, what remains uncertain and what transfers</span></span>
+            <span><span class="module-title">Reflection Note</span><span class="module-subtitle">Why reversing the v1 recommendation is the core design lesson</span></span>
             <span class="toggle-icon" aria-hidden="true"></span>
           </summary>
           <div class="module-body">
             <h3>What changed</h3>
-            <p>I moved from ranking abstract configurations to deciding how to allocate six bookable desks in KB723. On the same 25 conditions, M0 chose 0/6. M1 tied 0/6, 1/5 and 2/4, so I used the one-desk change to select 2/4.</p>
-            <h3>What I would check next</h3>
-            <p>I would pilot 2/4 for one booking cycle, pending confirmation that the department can redesignate one desk. Its M1 score is 94 versus 91 for the current 3/3. During the trial, I would measure temperature and air speed at the desks and observe seat choice. Anonymous preference votes and timed bookings could help refine zone capacities.</p>
+            <p>Expanding the system boundary from six bookable desks to all 32 people in KB723 — and testing warm regimes alongside HVAC setpoint changes — overturned the v1 desk-move pilot. What looked like a modest +6/300 hot-desk gain turned into a net −7.3/1600 room-wide loss once the displaced fixed-desk colleague was counted, while an FCU +1.5 °C adjustment delivered 62× larger room-wide gains and rescued the 0.5 clo cool tail without moving a single workstation.</p>
+            <h3>What I will check next (Gate 1)</h3>
+            <p>Collect 5 working days of desk-height temperature and air-speed logs at <code>S1–S6</code> plus 1-minute occupant thermal votes, confirm the room's numeric scale bar, façade compass orientation, and exact 6 hot-desk seat IDs on the CAD plan, and verify whether KB723 is actually overcooled (mean T ≤ 23.5 °C) before touching any desk allocation.</p>
             <h3>What transfers</h3>
-            <p>For another shared space, I would define the alternatives, the scoring rule and the cost of a desk change first. I would rank the same options under two levels of occupant detail and use the differences to decide which information is worth collecting.</p>
+            <p>In any shared building intervention, define the full affected population (not only flexible users), test operational levers (HVAC setpoints) before physical churn, quantify the flip threshold that would change the decision, and never let test assertions hardcode one assumed answer.</p>
           </div>
         </details>
       </section>
     </main>
-    <footer class="note"><a href="../index.html#arch7476">Return to ARCH7476 coursework</a> · <a href="https://caadfutures2025.hku.hk/ARCH7476/assignments/assignment-04.html">Course assignment brief</a></footer>
+    <footer class="note"><a href="../index.html#arch7476">Return to ARCH7476 coursework</a> · <a href="https://caadfutures2025.hku.hk/ARCH7476/assignments/assignment-04.html">Course assignment brief</a> · Release tag: <code>a4-v2-submission</code></footer>
   </div>
   <script>
     function openLinkedComponent() {
